@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JD Sports AI Chatbot</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #000000, #1e1e1e);
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    .chat-container {
+        width: 90%;
+        max-width: 450px;
+        background: rgba(255,255,255,0.05);
+        border-radius: 15px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+    .header {
+        padding: 15px;
+        background: #00ff87;
+        color: #000;
+        font-weight: bold;
+        text-align: center;
+    }
+    .chat-box {
+        flex: 1;
+        padding: 15px;
+        overflow-y: auto;
+    }
+    .message {
+        margin: 10px 0;
+        max-width: 80%;
+        padding: 10px;
+        border-radius: 10px;
+        animation: fadeIn 0.3s ease-in-out;
+    }
+    .bot {
+        background: #00ff87;
+        color: #000;
+        align-self: flex-start;
+    }
+    .user {
+        background: #444;
+        align-self: flex-end;
+    }
+    @keyframes fadeIn {
+        from {opacity: 0; transform: translateY(10px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+    .input-box {
+        display: flex;
+        border-top: 1px solid #333;
+    }
+    .input-box input {
+        flex: 1;
+        padding: 10px;
+        border: none;
+        outline: none;
+        background: #111;
+        color: white;
+    }
+    .input-box button {
+        padding: 10px 15px;
+        background: #00ff87;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+    }
+    .quick-replies {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin-top: 10px;
+    }
+    .quick-replies button {
+        background: #222;
+        border: 1px solid #00ff87;
+        color: #00ff87;
+        padding: 5px 10px;
+        border-radius: 15px;
+        cursor: pointer;
+        font-size: 0.8em;
+    }
+    .product-card {
+        background: white;
+        color: black;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-top: 10px;
+    }
+    .product-card img {
+        width: 100%;
+        display: block;
+    }
+    .product-card p {
+        padding: 10px;
+        margin: 0;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+<div class="chat-container">
+    <div class="header">JD Sports AI Assistant</div>
+    <div class="chat-box" id="chat-box">
+        <div class="message bot">👋 Hi! I'm JD Sports AI. How can I help you today?</div>
+        <div class="quick-replies">
+            <button onclick="sendQuick('Show me latest sneakers')">Latest Sneakers</button>
+            <button onclick="sendQuick('What’s on sale?')">On Sale</button>
+            <button onclick="sendQuick('Track my order')">Track Order</button>
+        </div>
+    </div>
+    <div class="input-box">
+        <input type="text" id="user-input" placeholder="Type your message..." onkeypress="if(event.key==='Enter') sendMessage()">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+function sendQuick(text) {
+    document.getElementById('user-input').value = text;
+    sendMessage();
+}
+
+function sendMessage() {
+    const input = document.getElementById('user-input');
+    const text = input.value.trim();
+    if (text === '') return;
+
+    addMessage(text, 'user');
+    input.value = '';
+    setTimeout(() => botReply(text), 800);
+}
+
+function addMessage(text, sender) {
+    const chatBox = document.getElementById('chat-box');
+    const msg = document.createElement('div');
+    msg.className = 'message ' + sender;
+    msg.innerHTML = text;
+    chatBox.appendChild(msg);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function botReply(userText) {
+    let reply = '';
+    if (userText.toLowerCase().includes('sneakers')) {
+        reply = "Here are some of our hottest sneaker drops:";
+        addMessage(reply, 'bot');
+        setTimeout(() => showProduct('Nike Air Max 270', 'https://i.imgur.com/Jj1JjvL.jpeg'), 500);
+    } else if (userText.toLowerCase().includes('sale')) {
+        reply = "🔥 Big discounts just for you!";
+        addMessage(reply, 'bot');
+        setTimeout(() => showProduct('Adidas Originals - 30% Off', 'https://i.imgur.com/x1eHfVj.jpeg'), 500);
+    } else if (userText.toLowerCase().includes('order')) {
+        reply = "Please provide your order number so I can track it for you.";
+        addMessage(reply, 'bot');
+    } else {
+        reply = "I'm here to help! You can ask about sneakers, sales, or tracking orders.";
+        addMessage(reply, 'bot');
+    }
+}
+
+function showProduct(name, img) {
+    const chatBox = document.getElementById('chat-box');
+    const card = document.createElement('div');
+    card.className = 'product-card';
+    card.innerHTML = `<img src="${img}" alt="${name}"><p>${name}</p>`;
+    chatBox.appendChild(card);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+</script>
+</body>
+</html>
